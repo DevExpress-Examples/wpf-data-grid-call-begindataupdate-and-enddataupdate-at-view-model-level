@@ -4,7 +4,6 @@ Imports System.Collections.ObjectModel
 Imports System.Linq
 Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.DataAnnotations
-Imports DevExpress.Mvvm.Native
 
 Namespace BeginEndDataUpdate
 
@@ -32,11 +31,13 @@ Namespace BeginEndDataUpdate
         <Command>
         Public Sub UpdateSource()
             CustomService.BeginUpdate()
-            For Each item As DataItem In Source
-                item.Value = random.Next(Source.Count)
-            Next
-
-            CustomService.EndUpdate()
+            Try
+                For Each item As DataItem In Source
+                    item.Value = random.Next(Source.Count)
+                Next
+            Finally
+                CustomService.EndUpdate()
+            End Try
         End Sub
     End Class
 End Namespace
