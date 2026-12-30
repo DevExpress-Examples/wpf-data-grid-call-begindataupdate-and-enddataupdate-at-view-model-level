@@ -2,14 +2,8 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Security.Authentication.ExtendedProtection;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using DevExpress.Mvvm;
 using DevExpress.Mvvm.DataAnnotations;
-using DevExpress.Mvvm.Native;
-using DevExpress.Xpf.Bars.Native;
 
 namespace BeginEndDataUpdate {
     public class ViewModel : ViewModelBase {
@@ -29,10 +23,13 @@ namespace BeginEndDataUpdate {
         [Command]
         public void UpdateSource() {
             CustomService.BeginUpdate();
-            foreach(DataItem item in Source) {
-                item.Value = random.Next(Source.Count);
+            try {
+                foreach(DataItem item in Source) {
+                    item.Value = random.Next(Source.Count);
+                }
+            } finally {
+                CustomService.EndUpdate();
             }
-            CustomService.EndUpdate();
         }
     }
 }

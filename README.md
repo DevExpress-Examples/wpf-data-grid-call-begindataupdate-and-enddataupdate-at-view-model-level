@@ -7,7 +7,7 @@
 
 # WPF Data Grid - Call the BeginDataUpdate and EndDataUpdate Methods at the View Model Level
 
-This example demostrates how to call the [BeginDataUpdate](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.DataControlBase.BeginDataUpdate) and [EndDataUpdate](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.DataControlBase.EndDataUpdate) methods in an MVVM application. These methods allow you to accumulate changes and update data within the GridControl in one action. 
+This example demonstrates how to call the [BeginDataUpdate](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.DataControlBase.BeginDataUpdate) and [EndDataUpdate](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.DataControlBase.EndDataUpdate) methods in an MVVM application. These methods allow you to accumulate changes and update data within the GridControl in one action. 
 
 Follow these steps to use the methods in your application:
 
@@ -36,7 +36,7 @@ class CustomService : ServiceBase, ICustomService {
 ...
 ```
 
-2\. Add the service to your View and assosiate this service with the GridControl. 
+2\. Add the service to your View and associate this service with the GridControl. 
 ```xaml
 <dxg:GridControl>
     <mvvm:Interaction.Behaviors>
@@ -57,10 +57,13 @@ public class ViewModel : ViewModelBase {
     [Command]
     public void UpdateSource() {
         CustomService.BeginUpdate();
-        foreach(DataItem item in Source) {
-            item.Value = random.Next(Source.Count);
+        try {
+            foreach(DataItem item in Source) {
+                item.Value = random.Next(Source.Count);
+            }
+        } finally {
+            CustomService.EndUpdate();
         }
-        CustomService.EndUpdate();
     }
 }
 ```
